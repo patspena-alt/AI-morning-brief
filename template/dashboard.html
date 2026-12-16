@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI morning brief</title>
+<meta name="claude:search" content="A daily morning news brief that refreshes every weekday. It covers the reader's priority news lanes, AI stock moves and AI product launches, with a number of the day, an interview talking point, a stock watchlist with daily moves and a list of hiring signals. Clean white page with bold black type, gray panels and one yellow highlight, like a personal newsletter or a news digest dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#f1f0ec);--soft:light-dark(#55554f,#b9b8b1);--panel:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#d8d8d4,#3a3a37);--hi:#ffe600;--up:light-dark(#1f7a4d,#5fc38f);--dn:light-dark(#b42318,#f07a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:0}.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline}
+.top .name{font-weight:600;font-size:15px}
+.top .meta{color:var(--soft);font-size:14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:10px}
+.hero h1{font-size:clamp(32px,4.6vw,52px);margin-bottom:18px}
+.hero p{margin:0 0 14px;max-width:68ch}
+.why{font-weight:600}
+.why b{background:var(--hi);color:#111;padding:0 4px}
+.src{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.num{background:var(--hi);color:#111;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:12px}
+.num .lab{font-size:14px;font-weight:600}
+.num .big{font-size:clamp(56px,6.2vw,92px);font-weight:800;line-height:.95;letter-spacing:-.02em}
+.num p{margin:0;font-size:16px}
+.num a{color:#111}
+</style>
+<header class="band top" id="top"><div class="wrap">
+  <div class="name">AI morning brief</div>
+  <div class="meta" id="meta"></div>
+</div></header>
+<section class="band hero"><div class="wrap">
+  <div id="lead"></div>
+  <aside class="num" id="num"></aside>
+</div></section>
+
+<style>
+.talk{background:var(--panel)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px 40px}
+@media(max-width:760px){.talk .wrap{grid-template-columns:minmax(0,1fr)}}
+.talk h2{font-size:22px}
+.talk p{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:62ch}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px;padding-block:18px}
+</style>
+<section class="band talk">
+  <div class="wrap">
+    <h2>Say this in your next call</h2>
+    <p id="talk"></p>
+  </div>
+</section>
+<div class="band" style="padding-block:0"><nav class="wrap jump" id="jump" aria-label="Sections"></nav></div>
+
+<style>
+.sec{border-top:2px solid var(--ink)}
+.sec h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.sec .sub{color:var(--soft);margin:0 0 24px;font-size:15px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px}
+.it h3{font-size:20px;margin-bottom:6px}
+.it .tags{font-size:13px;color:var(--soft);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px}
+.it .tags span{border:1px solid var(--line);padding:1px 8px;border-radius:99px}
+.it p{margin:0 0 10px}
+</style>
+<main id="secs"></main>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px}
+@media(max-width:860px){.mk{grid-template-columns:minmax(0,1fr)}}
+.mk h3{font-size:24px;margin-bottom:12px}
+.mk p{margin:0 0 12px;max-width:66ch}
+.grp{font-size:13px;font-weight:600;color:var(--soft);margin:16px 0 6px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) 88px 70px;gap:10px;align-items:center;font-size:14.5px;padding:4px 0;border-bottom:1px solid var(--line)}
+.row .t{font-weight:800}
+.row .px{text-align:right;font-variant-numeric:tabular-nums}
+.row .ch{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:12px;position:relative}
+.bar i{position:absolute;top:0;height:12px}
+.bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--soft)}
+.u{color:var(--up)}.d{color:var(--dn)}
+.asof{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+<section class="band sec" id="market">
+  <div class="wrap">
+    <h2>AI market</h2>
+    <p class="sub" id="mkSub"></p>
+    <div class="mk">
+      <div id="mkStory"></div>
+      <div id="mkTable"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.hire{background:var(--panel)}
+.hire h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.hire .sub{color:var(--soft);margin:0 0 20px;font-size:15px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 32px}
+.hl div h3{font-size:18px;margin-bottom:4px}
+.hl div p{margin:0 0 6px;font-size:15.5px}
+footer{font-size:13px;color:var(--soft)}
+</style>
+<section class="band hire" id="hiring">
+  <div class="wrap">
+    <h2>Hiring signals</h2>
+    <p class="sub">Money raised and deals done in your lanes. These are signals, not confirmed openings.</p>
+    <div class="hl" id="hireList"></div>
+  </div>
+</section>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<!--BRIEF_DATA_START-->
+<script type="application/json" id="brief">
+{
+  "edition": "DEMO",
+  "dateLabel": "Demo edition",
+  "window": "Sample layout with placeholder text",
+  "readMin": 5,
+  "number": {"value": "42%", "label": "Number of the day", "text": "Demo figure. The single most striking verified number from today's news goes here, with one line of context.", "source": {"name": "Example source", "url": "https://example.com/"}},
+  "lead": {"kicker": "Top story · Your first lane", "title": "Demo headline: the lead story states its point in the title", "body": ["Demo paragraph one says what happened, with the numbers that matter.", "Demo paragraph two adds the detail that makes it interesting.", "Demo paragraph three says what comes next."], "why": "Demo text. Why this lead story matters to you specifically.", "sources": [{"name": "Example newsroom", "url": "https://example.com/"}, {"name": "Example trade press", "url": "https://example.com/"}]},
+  "talk": "Demo talking point. Three or four sentences you could say on a recruiter call today, built on the news, ending with your own experience as the punchline.",
+  "sections": [{"id": "lane1", "name": "Your first priority lane", "sub": "Priority lane", "items": [{"title": "Demo item one", "tags": ["Niche tag", "Dec 14"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}, {"title": "Demo item two", "tags": ["Standards", "Dec 15"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}, {"title": "Demo item three", "tags": ["Dec 15"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}]}, {"id": "lane2", "name": "Your second priority lane", "sub": "Priority lane", "items": [{"title": "Demo item one", "tags": ["Dec 14"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}, {"title": "Demo item two", "tags": ["Dec 15"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}, {"title": "Demo item three", "tags": ["Dec 15"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}]}, {"id": "products", "name": "AI product launches", "sub": "What shipped", "items": [{"title": "Demo launch one", "tags": ["Dec 14"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}, {"title": "Demo launch two", "tags": ["Dec 15"], "body": "Demo text. Each item gets two or three sentences with the concrete numbers from the story, written in your voice. The skill replaces this on its first run.", "why": "Demo text. One sentence tying the story to your real background, taken only from your reader profile.", "sources": [{"name": "Example source", "url": "https://example.com/"}]}]}],
+  "market": {"headline": "Demo market headline", "story": ["Demo paragraph: what the market did.", "Demo paragraph: why, using only reasons a source states, plus any watchlist name that moved 3% or more.", "Demo paragraph: what's coming this week."], "asof": "Demo numbers only. These are not real prices.", "sources": [{"name": "Example source", "url": "https://example.com/"}], "tickers": [{"g": "Group one", "s": "AAA", "n": "Demo company A", "p": 100.0, "c": 1.25}, {"g": "Group one", "s": "BBB", "n": "Demo company B", "p": 50.0, "c": -2.4}, {"g": "Group two", "s": "CCC", "n": "Demo company C", "p": 25.5, "c": 0.3}, {"g": "Group two", "s": "DDD", "n": "Demo company D", "p": 310.0, "c": -0.8}, {"g": "Group three", "s": "EEE", "n": "Demo company E", "p": 12.0, "c": 3.6}]},
+  "hiring": [{"co": "Demo company (City)", "what": "Demo text: what was raised or announced, and what the company does.", "why": "Demo text: why it fits you. A signal, not a posting.", "src": {"name": "Example outlet, Dec 15", "url": "https://example.com/"}}, {"co": "Demo company (City)", "what": "Demo text: what was raised or announced, and what the company does.", "why": "Demo text: why it fits you. A signal, not a posting.", "src": {"name": "Example outlet, Dec 15", "url": "https://example.com/"}}, {"co": "Demo company (City)", "what": "Demo text: what was raised or announced, and what the company does.", "why": "Demo text: why it fits you. A signal, not a posting.", "src": {"name": "Example outlet, Dec 15", "url": "https://example.com/"}}],
+  "seen": []
+}
+</script>
+<!--BRIEF_DATA_END-->
+
+<script>
+{
+const D=JSON.parse(document.getElementById('brief').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const srcs=a=>(a||[]).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('');
+const $=id=>document.getElementById(id);
+
+$('meta').textContent=`${D.dateLabel} · ${D.window} · ${D.readMin} min read`;
+
+const L=D.lead;
+$('lead').innerHTML=`<div class="kick">${esc(L.kicker)}</div><h1>${esc(L.title)}</h1>${L.body.map(p=>`<p>${esc(p)}</p>`).join('')}<p class="why"><b>Why it matters to you</b> ${esc(L.why)}</p><div class="src">${srcs(L.sources)}</div>`;
+
+const N=D.number;
+$('num').innerHTML=`<div class="lab">${esc(N.label)}</div><div class="big">${esc(N.value)}</div><p>${esc(N.text)}</p><p style="font-size:14px"><a href="${esc(N.source.url)}" target="_blank" rel="noopener">${esc(N.source.name)}</a></p>`;
+
+$('talk').textContent=D.talk;
+
+const item=i=>`<article class="it"><h3>${esc(i.title)}</h3><div class="tags">${(i.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p>${esc(i.body)}</p><p class="why"><b>Why it matters to you</b> ${esc(i.why)}</p><div class="src">${srcs(i.sources)}</div></article>`;
+const secs=D.sections.map(s=>`<section class="band sec" id="${esc(s.id)}"><div class="wrap"><h2>${esc(s.name)}</h2><p class="sub">${esc(s.sub||'')}</p><div class="items">${s.items.map(item).join('')}</div></div></section>`);
+$('secs').innerHTML=secs.join('');
+const mkt=$('market');
+const prod=$('products');
+if(prod) prod.parentNode.insertBefore(mkt,prod);
+
+const links=[...D.sections.slice(0,2).map(s=>[s.id,s.name]),['market','AI market'],...D.sections.slice(2).map(s=>[s.id,s.name]),['hiring','Hiring signals']];
+$('jump').innerHTML=links.map(([id,n])=>`<a href="#${esc(id)}">${esc(n)}</a>`).join('');
+
+const M=D.market;
+$('mkSub').textContent='Narrative plus your watchlist';
+$('mkStory').innerHTML=`<h3>${esc(M.headline)}</h3>${M.story.map(p=>`<p>${esc(p)}</p>`).join('')}<div class="src">${srcs(M.sources)}</div>`;
+const max=Math.max(3,...M.tickers.map(t=>Math.abs(t.c)));
+let g='',rows='';
+for(const t of M.tickers){
+  if(t.g!==g){g=t.g;rows+=`<div class="grp">${esc(g)}</div>`}
+  const w=Math.min(50,Math.abs(t.c)/max*50);
+  const up=t.c>=0;
+  const bar=`<i style="${up?`left:50%`:`right:50%`};width:${w}%;background:var(--${up?'up':'dn'})"></i>`;
+  rows+=`<div class="row" title="${esc(t.n)}"><span class="t">${esc(t.s)}</span><span class="bar">${bar}</span><span class="px">$${Number(t.p).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="ch ${up?'u':'d'}">${up?'▲':'▼'} ${Math.abs(t.c).toFixed(2)}%</span></div>`;
+}
+$('mkTable').innerHTML=`<div class="scroll">${rows}</div><div class="asof">${esc(M.asof)}</div>`;
+
+$('hireList').innerHTML=D.hiring.map(h=>`<div><h3>${esc(h.co)}</h3><p>${esc(h.what)}</p><p class="why"><b>Why</b> ${esc(h.why)}</p><div class="src"><a href="${esc(h.src.url)}" target="_blank" rel="noopener">${esc(h.src.name)}</a></div></div>`).join('');
+
+$('foot').textContent=`Edition ${D.edition}. Refreshes on weekday mornings; Monday covers the weekend. Summaries are written by Claude from the linked sources; check a source before quoting a number.`;
+}
+</script>
+</body>
+</html>
